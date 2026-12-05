@@ -73,6 +73,8 @@ All four are ordinary n8n workflows: schedule triggers, HTTP Request nodes for T
 ├── Swing_Bot_v2___T212_Demo___20_day_target__CLEAN.json # swing bot, 50 nodes
 ├── Global_Market_Picker_CLEAN.json                      # scan + Discord/email, 14 nodes
 ├── Del-Boy_Trading_Morning_Brief_v2_CLEAN.json          # morning brief, 9 nodes
+├── trade_guard.py                                       # allow-list guard, mirrored in the buy bot
+├── test_trade_guard.py                                  # tests for the guard
 └── docs/isa-trader-flow.png                             # the diagram above
 ```
 
@@ -83,7 +85,7 @@ Found by reading the exports on 8 October 2026:
 - **The "Demo" swing bot trades live.** Despite its name, its cash, portfolio and market-order nodes call `live.trading212.com`. Only its instrument list comes from the demo host. The Autonomous Trader and Morning Brief also use the live host.
 - **The swing bot's sell cannot work as written.** "Execute Sell" sends `DELETE` to `/equity/portfolio/{ticker}`. Trading 212's public API sells by placing a market order with a negative quantity, so this node is the likely reason positions were never exited.
 - **The Del-Boy file is not valid JSON.** The scrub cut off the Discord webhook URL line (line 148 has no closing quote and comma). Python's `json` module rejects the file, so expect an n8n import to fail until you repair that line.
-- **An LLM decides what to buy and sell.** The model's reply is parsed and turned straight into orders. That is the design flaw behind the loss above.
+- **An LLM proposes the trades, but its reply is no longer turned straight into orders.** The buy bot's "Parse Trades" node now drops any reply whose ticker is not on the verified allow-list (or is on the blocked list, already held, under the £5 minimum, over the 40%-per-trade cap, or pushes the total past available cash). The same rules live in `trade_guard.py`, covered by `test_trade_guard.py`. This was the design flaw behind the loss above; the guard was added after the flows were retired.
 - **Loose ends.** In the Autonomous Trader, "Discord: Notify Trades" has no input. In the Swing Bot, "Unsloth Setup" and "Nightly Unsloth Fine-tune" are not connected to anything, so the fine-tune never ran from this flow.
 - **Market orders only**, sized from a Yahoo price, with no stop orders placed on the broker.
 
