@@ -1553,6 +1553,17 @@
           }
         ]
       ]
+    },
+    "Nightly Unsloth Fine-tune": {
+      "main": [
+        [
+          {
+            "node": "Unsloth Setup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,

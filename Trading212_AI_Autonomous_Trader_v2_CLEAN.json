@@ -855,14 +855,10 @@
             "type": "main",
             "index": 0
           }
-        ]
-      ]
-    },
-    "Discord: Notify Trades": {
-      "main": [
+        ],
         [
           {
-            "node": "Split Trades",
+            "node": "Discord: Notify Trades",
             "type": "main",
             "index": 0
           }

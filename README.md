@@ -84,7 +84,7 @@ Found by reading the exports on 8 October 2026:
 - **The swing bot's sell cannot work as written.** "Execute Sell" sends `DELETE` to `/equity/portfolio/{ticker}`. Trading 212's public API sells by placing a market order with a negative quantity, so this node is the likely reason positions were never exited.
 - **The Del-Boy file is not valid JSON.** The scrub cut off the Discord webhook URL line (line 148 has no closing quote and comma). Python's `json` module rejects the file, so expect an n8n import to fail until you repair that line.
 - **An LLM decides what to buy and sell.** The model's reply is parsed and turned straight into orders. That is the design flaw behind the loss above.
-- **Loose ends.** In the Autonomous Trader, "Discord: Notify Trades" has no input. In the Swing Bot, "Unsloth Setup" and "Nightly Unsloth Fine-tune" are not connected to anything, so the fine-tune never ran from this flow.
+- **Loose ends (fixed).** The Autonomous Trader's "Discord: Notify Trades" now takes its input from "Parse Trades", and the Swing Bot's "Nightly Unsloth Fine-tune" trigger now runs "Unsloth Setup".
 - **Market orders only**, sized from a Yahoo price, with no stop orders placed on the broker.
 
 ## Licence and credits
